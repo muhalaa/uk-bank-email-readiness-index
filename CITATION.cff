@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below and link to the canonical page."
+type: dataset
+title: "UK Bank and Building Society Email Readiness Index, 2026-12"
+abstract: "Email security setup (MX, SPF, DMARC, with DKIM, BIMI, MTA-STS and TLS-RPT reported) of every bank and building society on the PRA's lists as at 1 December 2026 (319 firms, 317 graded), read from public DNS on 9 December 2026 and graded A to F. One row per firm, plus totals by type."
+authors:
+  - name: "ROI Maximizer"
+    website: "https://roimaxi.com"
+version: "2026-12"
+date-released: "2026-12-09"
+license: CC-BY-4.0
+url: "https://roimaxi.com/research/uk-bank-email-readiness-index"
+repository: "https://github.com/muhalaa/uk-bank-email-readiness-index"
+keywords:
+  - UK banks
+  - building societies
+  - email security
+  - DMARC
+  - SPF
+  - PRA
+  - open data

@@ -1,0 +1,490 @@
+{
+  "profile": "data-package",
+  "name": "uk-bank-email-readiness-index",
+  "title": "UK Bank and Building Society Email Readiness Index, 2026-12",
+  "version": "2026-12",
+  "created": "2026-12-11",
+  "homepage": "https://roimaxi.com/research/uk-bank-email-readiness-index",
+  "description": "Email security setup (MX, SPF, DMARC, with DKIM, BIMI, MTA-STS and TLS-RPT reported) of every bank and building society on the PRA's lists as at 1 December 2026, read from public DNS on 9 December 2026 and graded A to F. By ROI Maximizer. Canonical page: https://roimaxi.com/research/uk-bank-email-readiness-index",
+  "keywords": [
+    "dataset",
+    "banking",
+    "building-societies",
+    "united-kingdom",
+    "email-security",
+    "dmarc",
+    "spf",
+    "pra",
+    "open-data"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "ROI Maximizer",
+      "path": "https://roimaxi.com",
+      "role": "publisher"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Bank of England / PRA, list of banks and list of building societies, as at 1 December 2026",
+      "path": "https://www.bankofengland.co.uk/prudential-regulation/authorisations/which-firms-does-the-pra-regulate"
+    },
+    {
+      "title": "FCA Financial Services Register, website field, read 2026-12-09",
+      "path": "https://register.fca.org.uk"
+    },
+    {
+      "title": "Public DNS records via DNS-over-HTTPS (Cloudflare, Google fallback), read 2026-12-09"
+    }
+  ],
+  "resources": [
+    {
+      "name": "uk-bank-email-readiness-index",
+      "path": "data/uk-bank-email-readiness-index.csv",
+      "title": "UK Bank and Building Society Email Readiness Index 2026-12: every firm on the PRA lists",
+      "description": "One row per firm (319; 317 graded), records read 2026-12-09.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 114343,
+      "hash": "sha256:06b351c39742d2b86a1173e30e59b9421340552f4a82ae572308cfefa7b4c48a",
+      "sources": [
+        {
+          "title": "Bank of England / PRA, list of banks and list of building societies, as at 1 December 2026",
+          "path": "https://www.bankofengland.co.uk/prudential-regulation/authorisations/which-firms-does-the-pra-regulate"
+        },
+        {
+          "title": "FCA Financial Services Register, website field, read 2026-12-09",
+          "path": "https://register.fca.org.uk"
+        },
+        {
+          "title": "Public DNS records via DNS-over-HTTPS (Cloudflare, Google fallback), read 2026-12-09"
+        }
+      ],
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "edition",
+            "type": "string",
+            "description": "Edition, 2026-12"
+          },
+          {
+            "name": "pra_list_as_at",
+            "type": "string",
+            "description": "Date of the PRA lists used"
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "description": "bank (incorporated in the UK), building_society, or overseas_branch"
+          },
+          {
+            "name": "pra_section",
+            "type": "string",
+            "description": "Section of the PRA list: uk, building_society, overseas, gibraltar, eea_sro"
+          },
+          {
+            "name": "firm",
+            "type": "string",
+            "description": "Firm name as on the FCA Register"
+          },
+          {
+            "name": "pra_name",
+            "type": "string",
+            "description": "Firm name as on the PRA list"
+          },
+          {
+            "name": "frn",
+            "type": "integer",
+            "description": "FCA firm reference number"
+          },
+          {
+            "name": "lei",
+            "type": "string",
+            "description": "Legal Entity Identifier, where the PRA list gives one"
+          },
+          {
+            "name": "domain",
+            "type": "string",
+            "description": "Registrable domain that was checked"
+          },
+          {
+            "name": "register_website_domain",
+            "type": "string",
+            "description": "The FCA Register's domain, when it redirects to the checked domain"
+          },
+          {
+            "name": "domain_source",
+            "type": "string",
+            "description": "How the domain was found"
+          },
+          {
+            "name": "domain_confidence",
+            "type": "string",
+            "description": "high, medium, or excluded"
+          },
+          {
+            "name": "frn_on_homepage",
+            "type": "string",
+            "description": "yes when the firm's FRN appeared in its homepage HTML"
+          },
+          {
+            "name": "excluded_reason",
+            "type": "string",
+            "description": "Why the firm was not graded; empty when graded"
+          },
+          {
+            "name": "grade",
+            "type": "string",
+            "description": "A to F; empty when not graded"
+          },
+          {
+            "name": "mx_state",
+            "type": "string",
+            "description": "MX check: pass or fail"
+          },
+          {
+            "name": "spf_state",
+            "type": "string",
+            "description": "SPF check: pass, warn or fail"
+          },
+          {
+            "name": "dmarc_state",
+            "type": "string",
+            "description": "DMARC check: pass, warn or fail"
+          },
+          {
+            "name": "mx_provider",
+            "type": "string",
+            "description": "Inbound mail provider inferred from MX host names"
+          },
+          {
+            "name": "spf_lookups",
+            "type": "integer",
+            "description": "Estimated DNS lookups to evaluate SPF"
+          },
+          {
+            "name": "spf_all",
+            "type": "string",
+            "description": "How the SPF record ends"
+          },
+          {
+            "name": "spf_over_limit",
+            "type": "string",
+            "description": "yes when the estimate is over 10"
+          },
+          {
+            "name": "dmarc_policy",
+            "type": "string",
+            "description": "DMARC p= value, or missing"
+          },
+          {
+            "name": "dmarc_sp",
+            "type": "string",
+            "description": "DMARC sp= value when set"
+          },
+          {
+            "name": "dmarc_pct",
+            "type": "integer",
+            "description": "DMARC pct= value when set (empty reads as 100)"
+          },
+          {
+            "name": "dmarc_rua",
+            "type": "string",
+            "description": "yes when the record asks for aggregate reports"
+          },
+          {
+            "name": "dkim_selectors_found",
+            "type": "string",
+            "description": "Common selectors with a DKIM key (lower bound)"
+          },
+          {
+            "name": "bimi",
+            "type": "string",
+            "description": "BIMI record at default._bimi"
+          },
+          {
+            "name": "bimi_vmc",
+            "type": "string",
+            "description": "BIMI record points to a mark certificate"
+          },
+          {
+            "name": "mta_sts_txt",
+            "type": "string",
+            "description": "_mta-sts TXT record present"
+          },
+          {
+            "name": "mta_sts_mode",
+            "type": "string",
+            "description": "Mode in the MTA-STS policy file, when read"
+          },
+          {
+            "name": "tls_rpt",
+            "type": "string",
+            "description": "_smtp._tls TXT record present"
+          },
+          {
+            "name": "checked",
+            "type": "date",
+            "description": "Date the records were read"
+          },
+          {
+            "name": "fca_register",
+            "type": "string",
+            "description": "The firm's FCA Register page"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "uk-bank-email-readiness-by-type",
+      "path": "data/uk-bank-email-readiness-by-type.csv",
+      "title": "UK bank and building society email readiness by type, 2026-12",
+      "description": "Totals by type of firm; no firm named. Shares are of graded firms.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 1638,
+      "hash": "sha256:68b8c596514422b710214764a010fe9050bffb095647e7a66bc54923f4b0780f",
+      "sources": [
+        {
+          "title": "Bank of England / PRA, list of banks and list of building societies, as at 1 December 2026",
+          "path": "https://www.bankofengland.co.uk/prudential-regulation/authorisations/which-firms-does-the-pra-regulate"
+        },
+        {
+          "title": "FCA Financial Services Register, website field, read 2026-12-09",
+          "path": "https://register.fca.org.uk"
+        },
+        {
+          "title": "Public DNS records via DNS-over-HTTPS (Cloudflare, Google fallback), read 2026-12-09"
+        }
+      ],
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "edition",
+            "type": "string"
+          },
+          {
+            "name": "checked",
+            "type": "date"
+          },
+          {
+            "name": "group",
+            "type": "string",
+            "description": "Type of firm, or a summary group"
+          },
+          {
+            "name": "firms_on_pra_list",
+            "type": "integer",
+            "description": "Firms in the group on the PRA lists"
+          },
+          {
+            "name": "excluded_no_domain_or_low_confidence",
+            "type": "integer"
+          },
+          {
+            "name": "graded",
+            "type": "integer",
+            "description": "Firms graded"
+          },
+          {
+            "name": "not_graded_with_domain",
+            "type": "integer"
+          },
+          {
+            "name": "grade_a",
+            "type": "integer"
+          },
+          {
+            "name": "grade_b",
+            "type": "integer"
+          },
+          {
+            "name": "grade_c",
+            "type": "integer"
+          },
+          {
+            "name": "grade_d",
+            "type": "integer"
+          },
+          {
+            "name": "grade_f",
+            "type": "integer"
+          },
+          {
+            "name": "grade_a_pct",
+            "type": "number"
+          },
+          {
+            "name": "grade_d_or_f_pct",
+            "type": "number"
+          },
+          {
+            "name": "dmarc_reject",
+            "type": "integer"
+          },
+          {
+            "name": "dmarc_quarantine",
+            "type": "integer"
+          },
+          {
+            "name": "dmarc_none",
+            "type": "integer"
+          },
+          {
+            "name": "dmarc_missing",
+            "type": "integer"
+          },
+          {
+            "name": "dmarc_invalid",
+            "type": "integer"
+          },
+          {
+            "name": "dmarc_reject_pct",
+            "type": "number"
+          },
+          {
+            "name": "dmarc_enforcing_pct",
+            "type": "number"
+          },
+          {
+            "name": "dmarc_not_enforcing_pct",
+            "type": "number"
+          },
+          {
+            "name": "dmarc_missing_pct",
+            "type": "number"
+          },
+          {
+            "name": "dmarc_pct_under_100",
+            "type": "integer"
+          },
+          {
+            "name": "spf_missing",
+            "type": "integer"
+          },
+          {
+            "name": "spf_over_limit",
+            "type": "integer"
+          },
+          {
+            "name": "spf_soft_or_neutral",
+            "type": "integer"
+          },
+          {
+            "name": "dkim_found",
+            "type": "integer"
+          },
+          {
+            "name": "dkim_found_pct",
+            "type": "number"
+          },
+          {
+            "name": "bimi",
+            "type": "integer"
+          },
+          {
+            "name": "bimi_pct",
+            "type": "number"
+          },
+          {
+            "name": "bimi_with_vmc",
+            "type": "integer"
+          },
+          {
+            "name": "mta_sts_txt",
+            "type": "integer"
+          },
+          {
+            "name": "mta_sts_enforce",
+            "type": "integer"
+          },
+          {
+            "name": "mta_sts_enforce_pct",
+            "type": "number"
+          },
+          {
+            "name": "mta_sts_testing",
+            "type": "integer"
+          },
+          {
+            "name": "tls_rpt",
+            "type": "integer"
+          },
+          {
+            "name": "tls_rpt_pct",
+            "type": "number"
+          },
+          {
+            "name": "no_mx_but_dmarc_enforcing",
+            "type": "integer"
+          },
+          {
+            "name": "mx_microsoft",
+            "type": "integer"
+          },
+          {
+            "name": "mx_google",
+            "type": "integer"
+          },
+          {
+            "name": "mx_proofpoint",
+            "type": "integer"
+          },
+          {
+            "name": "mx_mimecast",
+            "type": "integer"
+          },
+          {
+            "name": "mx_barracuda",
+            "type": "integer"
+          },
+          {
+            "name": "mx_cisco",
+            "type": "integer"
+          },
+          {
+            "name": "mx_self",
+            "type": "integer"
+          },
+          {
+            "name": "mx_other",
+            "type": "integer"
+          },
+          {
+            "name": "mx_none",
+            "type": "integer"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    }
+  ]
+}
