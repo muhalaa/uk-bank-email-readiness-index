@@ -9,6 +9,7 @@ The public email records (MX, SPF, DMARC, with DKIM, BIMI, MTA-STS and TLS-RPT r
 - **Records read:** 9 December 2026
 - **Published on the canonical page:** 9 December 2026. This repository copy: 11 December 2026
 - **Licence:** CC BY 4.0 (see `LICENSE`)
+- **Also on:** Hugging Face, https://huggingface.co/datasets/muhalaa/uk-bank-email-readiness-index
 - **Sister datasets:** the same checks on US banks (https://github.com/muhalaa/us-bank-email-readiness-index) and US credit unions (https://github.com/muhalaa/us-credit-union-email-readiness-index)
 
 Each firm also has its own page on roimaxi.com with the records as published.
